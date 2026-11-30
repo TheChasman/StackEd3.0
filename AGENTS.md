@@ -102,11 +102,16 @@ npm run tauri:build  # build + install StackEd3.app
 ### Verification
 
 ```bash
-npm run format:check && npm run lint && npm run check && npm run test
+npm run format:check && npm run lint && npm run check
+npx vitest run --changed HEAD     # or: npx vitest run <test files for what you touched>
 ```
 
-Run all four before claiming work is done. CI runs the same on every PR and on
-pushes to `main`.
+While working, run only the tests that cover your change, plus the three
+checks above. Don't run the full suite (`npm run test`) habitually: the Husky
+pre-push hook runs `npm run check && npm run test` before every push, and CI
+runs the full set on every PR and on pushes to `main`. Run the full suite
+yourself only when asked, or before a merge or release
+(`FULL_SUITE_OK=1 npm run test` gets past the agent test-scope guard).
 
 ## Common Agent Tasks
 
@@ -146,7 +151,7 @@ documents keep opening.
 1. `npm run check`
 2. `npm run lint`
 3. `npm run format:check`
-4. `npm run test`
+4. Targeted tests for what you changed (`npx vitest run --changed HEAD`); the full suite runs at pre-push
 5. Manual check in `npm run tauri:dev`
 6. `git status` and `git diff`
 7. No secrets in the diff
